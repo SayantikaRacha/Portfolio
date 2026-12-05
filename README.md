@@ -1,202 +1,245 @@
-# ✦ THE SIA EXPERIENCE — Personal Cinematic Portfolio & CMS
-> **Codename: THE SIA EXPERIENCE**  
-> A cinematic, Netflix-inspired personal portfolio powered by a secure Supabase backend and personal Admin CMS.
+# THE SIA EXPERIENCE
+### A Personal Portfolio & Content Management System
+
+A personal portfolio designed to document my work, experience, skills, projects, and ongoing journey in technology and creative fields.
+
+**THE SIA EXPERIENCE** combines a cinematic public-facing portfolio with a private content management dashboard, allowing portfolio content to be managed without repeatedly modifying the application's source code.
 
 ---
 
-## 🌟 Overview
+## Overview
 
-**Sayantika's Cinematic Portfolio** is a dual-tier web application:
-1. **Public Portfolio**: A cinematic dark-mode experience featuring an intro curtain, perspective lenses (Developer, Creative Tech, Explore Everything), dynamic projects showcase, confirmed skills matrix, verified credentials & certificates viewer, AI research lab, academic journey, and contact hub.
-2. **Private Admin Dashboard (`/#/admin`)**: A self-manageable personal Content Management System (CMS) enabling complete control over projects, certificates, resume, profile information, and website visibility toggles without editing source code or redeploying.
+This project is a personal portfolio web application built to serve as a central space for presenting and managing my academic, technical, and creative work.
+
+It consists of two main interfaces:
+
+- **Public Portfolio:** A dark-themed, cinematic interface featuring personal information, projects, skills, experience, education, achievements, certifications, and AI-related explorations.
+- **Admin Dashboard:** A private content management interface for updating portfolio information, managing projects, uploading documents, and controlling published content.
+
+The application uses Supabase for authentication, database storage, and file management. It also includes a fallback data layer for displaying default portfolio content.
+
+## Key Features
+
+### Public Portfolio
+
+- Cinematic introduction and interactive profile navigation.
+- Personal profile and academic information.
+- Dynamic project showcase and individual project pages.
+- Skills and technical interests.
+- Experience and education sections.
+- Certificates and achievements.
+- AI Lab for documenting experiments and explorations.
+- Contact and social media links.
+
+### Admin Dashboard
+
+- Protected administrator authentication.
+- Overview dashboard and activity tracking.
+- Profile and biography management.
+- Project creation, editing, and deletion.
+- Project descriptions, technology stacks, and image galleries.
+- Certificate and document uploads.
+- Skills and proficiency management.
+- Education and experience management.
+- Achievement and AI Lab management.
+- Social link management.
+- Resume management.
+- Website settings and section visibility controls.
+
+### Content Management
+
+The portfolio is designed around structured content rather than hardcoded page information.
+
+With the Supabase backend configured, content can be managed through the admin dashboard, making it easier to expand the portfolio as new projects, experiences, and achievements are added.
 
 ---
 
-## 🎨 Design System
+## Tech Stack
 
-- **Primary Background**: `#080A10`
-- **Secondary Background**: `#111622`
-- **Card Background**: `#171D2A`
-- **Primary Accent**: `#4169E1` (Royal Blue)
-- **Accent Hover**: `#5B82FF`
-- **Muted Violet**: `#684A9E`
-- **Primary Text**: `#EDEAF5`
-- **Secondary Text**: `#A8AFC1`
-- **Typography**: Space Grotesk (Headings), Inter (Body), Playfair Display (Editorial accents)
+| Category | Technology |
+|---|---|
+| Frontend | React 19 |
+| Language | TypeScript |
+| Build Tool | Vite |
+| Routing | React Router |
+| Styling | CSS |
+| Animations | Framer Motion |
+| Icons | Lucide React |
+| Backend | Supabase |
+| Database | PostgreSQL |
+| Authentication | Supabase Auth |
+| File Storage | Supabase Storage |
+| Deployment Workflow | GitHub Actions |
+| Hosting Target | GitHub Pages |
 
 ---
 
-## 🚀 Quick Start (Local Development)
+## Getting Started
 
-### 1. Prerequisites
-- Node.js 18+ (tested with Node 20 & 26)
-- npm or pnpm
+### Prerequisites
 
-### 2. Installation
+- Node.js 20 or later
+- npm
+- A Supabase account (for backend functionality)
+
+### 1. Clone the repository
+
 ```bash
-cd sia-portfolio
+git clone https://github.com/SayantikaRacha/Portfolio.git
+cd Portfolio
+```
+
+### 2. Install dependencies
+
+```bash
 npm install
 ```
 
-### 3. Run Locally
-```bash
-npm run dev
-```
-Open your browser at `http://localhost:5173`.  
-The portfolio will immediately load with built-in default content matching Sayantika's projects and profile.
+### 3. Configure environment variables
 
-### 4. Build for Production
-```bash
-npm run build
-```
-Generates optimized static assets in `dist/`.
+Create a `.env` file in the project root using `.env.example` as a reference.
 
----
-
-## 🔐 Supabase Backend Setup (Complete Guide)
-
-Follow these steps to connect your live Supabase database and enable full Admin CMS persistence:
-
-### Step 1: Create a Supabase Project
-1. Go to [supabase.com](https://supabase.com) and sign in or create a free account.
-2. Click **New Project**.
-3. Choose a name (e.g., `sia-portfolio`) and database password.
-4. Select your preferred region (e.g., `ap-south-1` Mumbai or `ap-southeast-1` Singapore).
-
-### Step 2: Run Database Schema & Migration
-1. In your Supabase Dashboard, click on **SQL Editor** in the left sidebar.
-2. Click **New query**.
-3. Copy the contents of [`supabase/schema.sql`](./supabase/schema.sql) and paste into the editor.
-4. Click **Run**.  
-   *This creates all 14 tables, triggers, and Row Level Security (RLS) policies.*
-
-### Step 3: Run Seed Data
-1. In the SQL Editor, create another new query.
-2. Copy the contents of [`supabase/seed.sql`](./supabase/seed.sql) and paste into the editor.
-3. Click **Run**.  
-   *This populates your database with initial data for Lumière, CogniGuard, Orbit, Python Diary, confirmed personal skills, Amrita education, and social links.*
-
-### Step 4: Create Storage Buckets
-In the Supabase Dashboard, go to **Storage** and create the following buckets (set to **Public** so assets can be viewed on your portfolio):
-- `profile-images`
-- `project-covers`
-- `project-gallery`
-- `certificates`
-- `resumes`
-- `experience-media`
-- `ai-lab-media`
-
-### Step 5: Configure Admin User Authentication
-1. Go to **Authentication** > **Users** in your Supabase Dashboard.
-2. Click **Add user** > **Create user**.
-3. Enter your administrator email and a strong password.
-4. Copy the newly created user's **User UID** (UUID).
-5. Go back to the **SQL Editor** and run:
-```sql
-INSERT INTO admin_users (user_id, email)
-VALUES ('<PASTE-YOUR-USER-UID-HERE>', '<YOUR-ADMIN-EMAIL-HERE>');
-```
-*This authorizes your account in the administrator allowlist.*
-
-### Step 6: Set Environment Variables
-Copy `.env.example` to `.env`:
-```bash
-cp .env.example .env
-```
-Fill in your credentials from **Project Settings** > **API**:
 ```env
 VITE_SUPABASE_URL=https://your-project-id.supabase.co
 VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
----
+Do not commit your actual `.env` file or expose service-role credentials.
 
-## 🌐 Deploying to GitHub & GitHub Pages
+### 4. Configure Supabase
 
-### Option A: Automated GitHub Actions (Recommended)
-1. Initialize git inside `sia-portfolio` (or your root repo):
+1. Create a Supabase project.
+2. Execute `supabase/schema.sql` in the SQL Editor.
+3. Execute `supabase/seed.sql` to insert the initial portfolio content.
+4. Create the storage buckets required by the application.
+5. Configure the administrator account and add its user ID to the `admin_users` table.
+6. Verify the Row Level Security policies and authentication configuration.
+
+Refer to the SQL files in the `supabase/` directory for the database structure and initial data.
+
+### 5. Run the development server
+
 ```bash
-git init
-git add .
-git commit -m "Initial release of THE SIA EXPERIENCE portfolio"
+npm run dev
 ```
-2. Create a new GitHub repository named `sia-portfolio` (or `portfolio`) on [github.com/new](https://github.com/new).
-3. Link and push your repository:
-```bash
-git remote add origin https://github.com/SayantikaRacha/sia-portfolio.git
-git branch -M main
-git push -u origin main
-```
-4. In your GitHub repository:
-   - Go to **Settings** > **Pages**.
-   - Under **Build and deployment** > **Source**, select **GitHub Actions**.
-   - (Optional) Under **Settings** > **Secrets and variables** > **Actions**, add your `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-5. The included workflow `.github/workflows/deploy.yml` will automatically build and deploy the portfolio to `https://SayantikaRacha.github.io/sia-portfolio/`!
 
-### Option B: Deploying with `gh-pages`
+Open:
+
+```text
+http://localhost:5173
+```
+
+### 6. Build for production
+
 ```bash
-npm install -D gh-pages
-# Add "deploy": "gh-pages -d dist" to package.json scripts
 npm run build
-npm run deploy
+```
+
+### 7. Preview the production build
+
+```bash
+npm run preview
 ```
 
 ---
 
-## 🛡️ Admin Dashboard Features
+## Project Structure
 
-Navigate to `/#/admin` to access the personal control center:
-
-| Section | Capabilities |
-|---|---|
-| **Overview** | Real-time metric cards (total projects, drafts, certs, skills), quick actions, activity log |
-| **Profile** | Name, title, biography, academic status, avatar upload with instant preview |
-| **Projects** | Full CRUD, markdown description, problem/motivation/approach, multi-screenshot gallery, draft/published visibility toggle |
-| **Skills** | Confirmed personal skills only; proficiency level tags (Intermediate, Foundational, etc.); dynamic categories |
-| **Certificates** | PDF / PNG / JPG / WebP direct file upload, issuer verification links, public credential card |
-| **Experience** | Internships and positions, responsibilities, date ranges |
-| **Education** | University degree, coursework breakdown, graduation projections |
-| **AI Lab** | AI experiments, prompt engineering explorations, live links |
-| **Achievements** | Hackathons (GENESIS'26), ideathons, competitions, roles and outcomes |
-| **Social Links** | GitHub, LinkedIn, custom platform link management |
-| **Resume & Files** | Resume PDF upload, active resume assignment, auto-updating download buttons |
-| **Settings** | Website title, hero copywriting, global section visibility toggles |
-
----
-
-## 📁 Project Structure
-
-```
-sia-portfolio/
-├── .github/workflows/deploy.yml  # Automated GitHub Pages CI/CD
+```text
+Portfolio/
+│
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+│
 ├── public/
-│   ├── favicon.svg               # Sleek royal-blue emblem
-│   └── sayantika.jpg             # User portrait
+│   ├── favicon.svg
+│   ├── icons.svg
+│   └── sayantika.jpg
+│
 ├── src/
-│   ├── assets/                   # Static assets
+│   ├── assets/
+│   │
 │   ├── components/
-│   │   ├── admin/                # AdminLayout, ProtectedRoute, FileUpload, Toast, ConfirmDialog
-│   │   ├── icons/                # Clean SVG Brand icons (Github, Linkedin, Instagram, Youtube)
-│   │   └── public/               # IntroScreen, ProfileSelector, PublicLayout
-│   ├── contexts/                 # AuthContext (Supabase authentication session)
+│   │   ├── admin/
+│   │   ├── icons/
+│   │   └── public/
+│   │
+│   ├── contexts/
+│   │   └── AuthContext.tsx
+│   │
 │   ├── lib/
-│   │   ├── api.ts                # Resilient data layer with Supabase + fallback defaults
-│   │   └── supabase.ts           # Supabase client & strongly-typed schema models
+│   │   ├── api.ts
+│   │   └── supabase.ts
+│   │
 │   ├── pages/
-│   │   ├── admin/                # 11 Admin CMS control pages
-│   │   └── public/               # 8 Cinematic public portfolio pages
+│   │   ├── admin/
+│   │   └── public/
+│   │
 │   ├── styles/
-│   │   └── global.css            # Dark theme, royal-blue variables, animations
-│   ├── App.tsx                   # HashRouter routing & perspective view state
-│   └── main.tsx                  # Application entry point
+│   │   └── global.css
+│   │
+│   ├── App.tsx
+│   └── main.tsx
+│
 ├── supabase/
-│   ├── schema.sql                # Complete PostgreSQL schema with RLS security
-│   └── seed.sql                  # Seed data for projects, skills, education
-├── .env.example                  # Environment variable template
-└── package.json                  # Dependencies & build scripts
+│   ├── schema.sql
+│   └── seed.sql
+│
+├── .env.example
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
 ```
 
 ---
 
-## 📄 License
-Created with curiosity by Sayantika © 2026.
+## Deployment
+
+The repository includes a GitHub Actions workflow at:
+
+`.github/workflows/deploy.yml`
+
+The workflow is configured to:
+
+1. Install dependencies.
+2. Build the application.
+3. Generate production assets.
+4. Upload the build to GitHub Pages.
+5. Deploy the application.
+
+Configure GitHub Pages to use GitHub Actions and add the required Supabase environment variables as repository Actions secrets.
+
+---
+
+## Current Project Focus
+
+This project is intended to evolve alongside my academic and professional journey.
+
+Future improvements may include:
+
+- More detailed project case studies.
+- A richer personal journey and experience timeline.
+- Better content discovery and search.
+- Improved mobile interactions and accessibility.
+- Additional content categories.
+- More advanced dashboard analytics.
+
+The objective is to maintain a portfolio that remains useful as my experience, interests, and body of work grow.
+
+---
+
+## Author
+
+**Sayantika Das**
+
+Computer Science & Engineering Student  
+Amrita Vishwa Vidyapeetham, Coimbatore
+
+- GitHub: [@SayantikaRacha](https://github.com/SayantikaRacha)
+- LinkedIn: [Sayantika Das](https://www.linkedin.com/in/sayantika-das-a623043b2/)
+
+---
+
+*Built with curiosity, experimentation, and a desire to keep creating.*
