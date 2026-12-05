@@ -1,60 +1,64 @@
 # THE SIA EXPERIENCE
 ### A Personal Portfolio & Content Management System
 
-A personal portfolio designed to document my work, experience, skills, projects, and ongoing journey in technology and creative fields.
+A cinematic, interactive portfolio designed to bring together my work, projects, technical interests, and learning journey — with a dedicated dashboard to manage portfolio content.
 
-**THE SIA EXPERIENCE** combines a cinematic public-facing portfolio with a private content management dashboard, allowing portfolio content to be managed without repeatedly modifying the application's source code.
+**Built with React, TypeScript, Vite, and Supabase.**
+
+[GitHub Repository](https://github.com/SayantikaRacha/Portfolio) · [Developer Profile](https://github.com/SayantikaRacha)
 
 ---
 
-## Overview
+## ✨ Overview
 
-This project is a personal portfolio web application built to serve as a central space for presenting and managing my academic, technical, and creative work.
+**THE SIA EXPERIENCE** is a personal portfolio project that combines a public-facing portfolio with an administrative content management interface.
 
-It consists of two main interfaces:
+Rather than treating a portfolio as a static resume, the goal is to build an evolving digital space where projects, skills, achievements, certifications, and experiences can be organised and presented as my journey develops.
 
-- **Public Portfolio:** A dark-themed, cinematic interface featuring personal information, projects, skills, experience, education, achievements, certifications, and AI-related explorations.
-- **Admin Dashboard:** A private content management interface for updating portfolio information, managing projects, uploading documents, and controlling published content.
+The project focuses on three areas:
 
-The application uses Supabase for authentication, database storage, and file management. It also includes a fallback data layer for displaying default portfolio content.
+- **Personal branding:** Presenting work and experiences through a cohesive digital identity.
+- **Content management:** Making portfolio updates easier through an administrative dashboard.
+- **Interactive experience:** Creating a responsive interface with purposeful animations and navigation.
 
-## Key Features
+## 🚀 Key Features
 
 ### Public Portfolio
-
-- Cinematic introduction and interactive profile navigation.
-- Personal profile and academic information.
-- Dynamic project showcase and individual project pages.
-- Skills and technical interests.
-- Experience and education sections.
-- Certificates and achievements.
-- AI Lab for documenting experiments and explorations.
-- Contact and social media links.
+- Personal introduction and profile section
+- Project showcase with individual project details
+- Skills and technical interests
+- Experience and education
+- Certifications and achievements
+- AI Lab section
+- Contact and social links
+- Responsive layouts and animated interactions
 
 ### Admin Dashboard
+A dedicated interface intended to manage portfolio content without manually editing individual page components.
 
-- Protected administrator authentication.
-- Overview dashboard and activity tracking.
-- Profile and biography management.
-- Project creation, editing, and deletion.
-- Project descriptions, technology stacks, and image galleries.
-- Certificate and document uploads.
-- Skills and proficiency management.
-- Education and experience management.
-- Achievement and AI Lab management.
-- Social link management.
-- Resume management.
-- Website settings and section visibility controls.
+The dashboard includes sections for:
 
-### Content Management
+- Profile and personal information
+- Projects and project details
+- Skills and skill categories
+- Certifications
+- Experience and education
+- Achievements
+- AI Lab content
+- Files and media
+- Social links
+- Site settings
 
-The portfolio is designed around structured content rather than hardcoded page information.
+### Backend & Data Management
+- Supabase integration for database operations
+- PostgreSQL database schema
+- Authentication infrastructure
+- Supabase Storage for media and documents
+- Row Level Security (RLS) policies
 
-With the Supabase backend configured, content can be managed through the admin dashboard, making it easier to expand the portfolio as new projects, experiences, and achievements are added.
+*Backend-dependent functionality requires the Supabase project and environment variables to be configured.*
 
----
-
-## Tech Stack
+## 🛠️ Tech Stack
 
 | Category | Technology |
 |---|---|
@@ -65,22 +69,63 @@ With the Supabase backend configured, content can be managed through the admin d
 | Styling | CSS |
 | Animations | Framer Motion |
 | Icons | Lucide React |
-| Backend | Supabase |
-| Database | PostgreSQL |
+| Backend & Database | Supabase, PostgreSQL |
 | Authentication | Supabase Auth |
 | File Storage | Supabase Storage |
 | Deployment Workflow | GitHub Actions |
 | Hosting Target | GitHub Pages |
 
----
+## 📁 Project Structure
 
-## Getting Started
+```text
+Portfolio/
+├── public/
+│   ├── icons.svg
+│   ├── favicon.svg
+│   └── 404.html
+│
+├── src/
+│   ├── components/
+│   │   ├── admin/
+│   │   └── public/
+│   │
+│   ├── contexts/
+│   │   └── AuthContext.tsx
+│   │
+│   ├── lib/
+│   │   ├── api.ts
+│   │   └── supabase.ts
+│   │
+│   ├── pages/
+│   │   ├── admin/
+│   │   └── public/
+│   │
+│   ├── App.tsx
+│   └── styles/
+│       └── global.css
+│
+├── supabase/
+│   ├── schema.sql
+│   └── seed.sql
+│
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+│
+├── .env.example
+├── package.json
+└── vite.config.ts
+```
+
+## ⚙️ Getting Started
+
+Follow these steps to run the project locally.
 
 ### Prerequisites
 
 - Node.js 20 or later
 - npm
-- A Supabase account (for backend functionality)
+- A Supabase project (for backend functionality)
 
 ### 1. Clone the repository
 
@@ -97,36 +142,40 @@ npm install
 
 ### 3. Configure environment variables
 
-Create a `.env` file in the project root using `.env.example` as a reference.
+Create a `.env` file in the project root:
 
 ```env
-VITE_SUPABASE_URL=https://your-project-id.supabase.co
-VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-Do not commit your actual `.env` file or expose service-role credentials.
+Use the Supabase project URL and publishable/anon key from your project settings. Never expose your Supabase service role key in frontend code.
 
-### 4. Configure Supabase
+### 4. Set up Supabase
 
-1. Create a Supabase project.
-2. Execute `supabase/schema.sql` in the SQL Editor.
-3. Execute `supabase/seed.sql` to insert the initial portfolio content.
-4. Create the storage buckets required by the application.
-5. Configure the administrator account and add its user ID to the `admin_users` table.
-6. Verify the Row Level Security policies and authentication configuration.
+In your Supabase SQL Editor:
 
-Refer to the SQL files in the `supabase/` directory for the database structure and initial data.
+1. Execute `supabase/schema.sql`.
+2. Execute `supabase/seed.sql` if you want to populate the initial sample data.
+3. Configure the required Storage buckets.
+4. Configure administrator access and authentication.
 
-### 5. Run the development server
+Storage buckets referenced by the project:
+
+- `profile-images`
+- `project-covers`
+- `project-gallery`
+- `certificates`
+- `resumes`
+- `experience-media`
+- `ai-lab-media`
+
+Review the project's storage policies and access permissions before making uploaded content public.
+
+### 5. Run locally
 
 ```bash
 npm run dev
-```
-
-Open:
-
-```text
-http://localhost:5173
 ```
 
 ### 6. Build for production
@@ -135,111 +184,72 @@ http://localhost:5173
 npm run build
 ```
 
-### 7. Preview the production build
+To preview the production build:
 
 ```bash
 npm run preview
 ```
 
----
+## 📌 Available Scripts
 
-## Project Structure
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Runs TypeScript checks and builds the application |
+| `npm run lint` | Runs Oxlint |
+| `npm run preview` | Previews the production build |
 
-```text
-Portfolio/
-│
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-│
-├── public/
-│   ├── favicon.svg
-│   ├── icons.svg
-│   └── sayantika.jpg
-│
-├── src/
-│   ├── assets/
-│   │
-│   ├── components/
-│   │   ├── admin/
-│   │   ├── icons/
-│   │   └── public/
-│   │
-│   ├── contexts/
-│   │   └── AuthContext.tsx
-│   │
-│   ├── lib/
-│   │   ├── api.ts
-│   │   └── supabase.ts
-│   │
-│   ├── pages/
-│   │   ├── admin/
-│   │   └── public/
-│   │
-│   ├── styles/
-│   │   └── global.css
-│   │
-│   ├── App.tsx
-│   └── main.tsx
-│
-├── supabase/
-│   ├── schema.sql
-│   └── seed.sql
-│
-├── .env.example
-├── index.html
-├── package.json
-├── tsconfig.json
-└── vite.config.ts
-```
-
----
-
-## Deployment
+## 🌐 Deployment
 
 The repository includes a GitHub Actions workflow at:
 
-`.github/workflows/deploy.yml`
+```text
+.github/workflows/deploy.yml
+```
 
-The workflow is configured to:
+The workflow is configured to build and deploy the project to GitHub Pages when changes are pushed to the configured branches.
 
-1. Install dependencies.
-2. Build the application.
-3. Generate production assets.
-4. Upload the build to GitHub Pages.
-5. Deploy the application.
+Before deployment:
 
-Configure GitHub Pages to use GitHub Actions and add the required Supabase environment variables as repository Actions secrets.
+1. Configure the required GitHub repository secrets:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+2. Enable GitHub Pages with GitHub Actions as the deployment source.
+3. Verify the deployment workflow completes successfully.
 
----
+The repository includes a relative Vite base path (`./`) to support deployment in a subdirectory.
 
-## Current Project Focus
+## 🧭 Development Roadmap
 
-This project is intended to evolve alongside my academic and professional journey.
+The project is intended to evolve alongside my academic and professional journey.
 
-Future improvements may include:
+| Area | Planned Direction |
+|---|---|
+| Portfolio CMS | Improve content editing and management |
+| Project Showcase | Add richer case studies and project documentation |
+| Media Management | Improve certificate and project asset handling |
+| User Experience | Refine responsive layouts and interactions |
+| Accessibility | Strengthen keyboard navigation and accessibility |
+| Performance | Optimise loading, assets, and animations |
+| Analytics | Explore privacy-conscious portfolio analytics |
 
-- More detailed project case studies.
-- A richer personal journey and experience timeline.
-- Better content discovery and search.
-- Improved mobile interactions and accessibility.
-- Additional content categories.
-- More advanced dashboard analytics.
+## 👩‍💻 About the Developer
 
-The objective is to maintain a portfolio that remains useful as my experience, interests, and body of work grow.
+I'm **Sayantika**, also known as Sia — a Computer Science and Engineering student interested in Artificial Intelligence, Generative AI, emerging technologies, and creative technology.
 
----
+I enjoy exploring the intersection of technology, design, communication, and problem-solving. This portfolio is one of my ongoing projects to document that journey and build a professional digital presence.
 
-## Author
-
-**Sayantika Das**
-
-Computer Science & Engineering Student  
-Amrita Vishwa Vidyapeetham, Coimbatore
+**Connect with me:**
 
 - GitHub: [@SayantikaRacha](https://github.com/SayantikaRacha)
-- LinkedIn: [Sayantika Das](https://www.linkedin.com/in/sayantika-das-a623043b2/)
+- LinkedIn: [Sayantika](https://www.linkedin.com/)
 
 ---
 
-*Built with curiosity, experimentation, and a desire to keep creating.*
+## 📄 License
+
+This project is maintained as a personal portfolio project. Please contact me before reusing its design, assets, or implementation as a complete portfolio template.
+
+---
+
+<sub>Built with curiosity, creativity, and a little bit of code. ✦</sub>
